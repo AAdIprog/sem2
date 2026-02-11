@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f8fa;
+            font-size: 1.5em;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .rect {
+            width: 400px;
+            height: 400px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            color: #000000;
+            border-radius: 10px;
+            position: relative;
+        }
+        #box {
+            width: 30px;
+            height: 30px;
+            background-color: #ed1212;
+            position: absolute;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="rect">
+        <p id="para">source: <span id="source">0</span></p>
+            <div id="box">
+            </div>
+    </div>
+    <script>
+        const box = document.getElementById("box");
+        const source = document.getElementById("source");
+        const rect = document.querySelector(".rect");
+        let count = 0;
+
+        box.addEventListener("click", () => {
+            count++;
+            source.innerText = count;
+            
+            const maxX = rect.clientWidth - box.clientWidth;
+            const maxY = rect.clientHeight - box.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            box.style.left = randomX + "px";
+            box.style.top = randomY + "px";
+        });
+    </script>
+</body>
+</html>
